@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeafSignal | Plant screening workstation</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='interface.js') }}" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#d3e787"/><path d="M11 28C10 16 18 9 30 10c1 12-8 21-19 18Z" stroke="#193b32" stroke-width="2"/><path d="m10 30 17-17M19 21v-5m0 5h6" stroke="#193b32" stroke-width="2" stroke-linecap="round"/></svg><span>LeafSignal<small>PLANT SCREENING LAB</small></span></div>
+  <div class="top-right"><span>RESEARCH BUILD / M03</span><span class="status {{ 'ready' if model_present else 'missing' }}"><i></i>{{ 'Checkpoint files present' if model_present else 'Checkpoint not connected' }}</span></div>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">01 / SPECIMEN WORKSTATION</p><h1>Look closer.<br><em>Screen a leaf.</em></h1><p class="sub">Examine a leaf with the field-trained V8 ensemble. Auto Detect compares all supported labels; select a crop only if you know it.</p></div>
+    <div class="hero-data"><span class="micro">SCREENING ENGINE</span><strong>38</strong><span>Supported classes</span><div class="mini-line"></div><span>288 / 224 px RGB input<br>14 crop types · CPU</span></div>
+  </section>
+  {% if error %}<div class="error" role="alert"><b>Unable to analyse</b> — {{ error }}</div>{% endif %}
+  <section class="workbench">
+    <article class="panel specimen">
+      <div class="panel-head"><span><b>01</b> SPECIMEN</span><span>Image intake</span></div>
+      <form action="{{ url_for('predict_page') }}" method="post" enctype="multipart/form-data" id="scan-form">
+        <label id="drop" class="viewer {% if preview %}has-image{% endif %}" for="image">
+          <div class="corner nw"></div><div class="corner ne"></div><div class="corner sw"></div><div class="corner se"></div>
+          <img id="preview" {% if preview %}src="{{ preview }}"{% endif %} alt="Selected leaf specimen" {% if not preview %}hidden{% endif %}>
+          <div id="placeholder" {% if preview %}hidden{% endif %}>
+            <svg class="leaf-drawing" viewBox="0 0 180 180" fill="none" aria-hidden="true"><circle cx="90" cy="90" r="78" stroke="#647a65" stroke-dasharray="2 8"/><circle cx="90" cy="90" r="57" stroke="#647a65" opacity=".4"/><path d="M44 133c-5-62 31-93 96-95-2 65-36 103-96 95Z" fill="#e1e8ba" fill-opacity=".16" stroke="#b9d497" stroke-width="2"/><path d="M40 141 126 53M69 111l-3-32m3 32 33-3m-7-23-2-24m2 24 23-2" stroke="#b9d497" stroke-width="2" stroke-linecap="round"/><path d="M90 4v12m0 148v12M4 90h12m148 0h12" stroke="#b9d497"/></svg>
+            <strong>Place a leaf in the frame</strong><span>Browse or drag an image here</span>
+          </div>
+          <span class="frame-label">SPECIMEN VIEW / RGB</span>
+        </label>
+        <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+        <div class="file-info"><div><b id="file-name">{{ name or 'No file selected' }}</b><small>JPG · JPEG · PNG / up to 8 MB</small></div><label class="choose" for="image">Choose image</label></div>
+        <div class="crop-control">
+          <label for="crop">Crop type</label>
+          <select name="crop" id="crop" aria-describedby="crop-hint">
+            <option value="">Auto Detect — all 38 classes</option>
+            {% for crop in crops %}<option value="{{ crop }}" data-count="{{ crop_counts[crop] }}" {% if crop == selected_crop %}selected{% endif %}>{{ crop | display_crop }}</option>{% endfor %}
+          </select>
+          <p id="crop-hint">Choose a crop only if you know it. Results will be limited to that crop's supported classes.</p>
+        </div>
+        <p id="client-message" class="client-message" role="status" aria-live="polite"></p>
+        <button class="primary" type="submit" id="submit">Run leaf screening <span>↗</span></button>
+      </form>
+    </article>
+    <article class="panel result">
+      <div class="panel-head"><span><b>02</b> SIGNAL REPORT</span><span>{{ 'Analysis complete' if result else 'Awaiting specimen' }}</span></div>
+      {% if result %}
+      <div class="result-body">
+        <div class="mode-line"><span class="micro">{{ 'SELECTED CROP' if result.selected_crop else 'AUTO DETECT' }}</span><span>{{ result.candidate_count }} supported {{ 'class' if result.candidate_count == 1 else 'classes' }}</span></div>
+        <span class="micro">{{ 'ONLY SUPPORTED LABEL' if result.decision == 'limited_class' else 'HIGHEST PROBABILITY CLASS' }}</span>
+        <h2>{{ result.prediction | display_label }}</h2>
+        {% if result.confidence_meaningful %}
+        <div class="probability"><strong>{{ "%.2f"|format(result.confidence * 100) }}<small>%</small></strong><span>{{ 'Within-crop' if result.selected_crop else 'Model' }}<br>probability</span></div>
+        <div class="progress"><span style="width:{{ result.confidence * 100 }}%"></span></div>
+        <div class="ranking"><h3>{{ 'Top three' if result.candidate_count >= 3 else 'Available' }} model predictions</h3>
+        {% for item in result.top3 %}<div class="rank"><span class="rank-number">0{{ loop.index }}</span><div><b>{{ item.label | display_label }}</b><div class="bar"><span style="width:{{ item.probability * 100 }}%"></span></div></div><strong>{{ '%.2f'|format(item.probability * 100) }}%</strong></div>{% endfor %}</div>
+        {% else %}
+        <div class="single-class-note">This crop has only one supported class. The app cannot distinguish diseases for this crop; a probability of 100% would not be meaningful.</div>
+        {% endif %}
+        {% if result.selected_crop %}
+        <div class="crop-note">Candidates restricted to {{ result.selected_crop | display_crop }}. Probabilities are conditional on the selected crop. {% if result.unrestricted_prediction != result.prediction %}Auto Detect suggested {{ result.unrestricted_prediction | display_label }} ({{ "%.2f"|format(result.unrestricted_confidence * 100) }}%).{% endif %}</div>
+        {% endif %}
+        <div class="runtime"><span>CPU / inference only</span><b>{{ "%.2f"|format(result.cpu_ms) }} ms</b></div>
+      </div>
+      {% else %}
+      <div class="empty-result">
+        <div class="scope-icon"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="1.5"/><circle cx="32" cy="32" r="16" stroke="currentColor" stroke-dasharray="3 5"/><path d="M32 1v17m0 28v17M1 32h17m28 0h17" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg></div>
+        <h2>The analysis starts here.</h2><p>Choose a clear leaf photograph. The model will show its leading candidates with their model probabilities.</p>
+        <div class="empty-lines"><span></span><span></span><span></span></div>
+      </div>
+      {% endif %}
+      <div class="notice"><b>INTERPRET WITH CARE</b><p>{{ notice }}</p></div>
+    </article>
+  </section>
+  <section class="footer-strip"><div><span>MODEL</span><b>ConvNeXt-Tiny + EfficientNet-B0 · V8</b></div><div><span>PROCESSING</span><b>Resize · Flip TTA · Crop fusion · Ensemble</b></div><div><span>INTENDED USE</span><b>Academic research prototype</b></div></section>
+</main>
+<footer>LEAFSIGNAL <span>Milestone 03 / Application &amp; Deployment</span></footer>
+</body>
+</html>
