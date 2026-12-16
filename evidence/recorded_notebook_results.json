@@ -1,0 +1,15 @@
+{
+  "scope": "User-reported Colab results on reused PlantWild V1 test (not independent). Not an app parity test.",
+  "test_count": 1320,
+  "test_accuracy_percent": 76.14,
+  "test_macro_f1_percent": 75.7,
+  "validation_count": 655,
+  "validation_accuracy_percent": 74.5,
+  "validation_macro_f1_percent": 73.73,
+  "previous_versions_auto_accuracy_percent": {
+    "V5": 75.3,
+    "V6": 75.53,
+    "V7": 75.45
+  },
+  "no_validated_auto_rejection_threshold": true
+}

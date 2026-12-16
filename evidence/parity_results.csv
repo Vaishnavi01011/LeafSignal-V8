@@ -1,0 +1,7 @@
+image,crop,notebook_prediction,app_prediction,notebook_probability,app_probability,max_abs_difference_38,all_38_match_2dp,all_38_match_3dp,identical_image_sha256,notebook_decision,app_decision,pass
+parity_1.jpg,Auto Detect,Apple___Apple_scab,Apple___Apple_scab,0.7337190508842468,0.7337195873260498,5.364418029785156e-07,True,True,True,automatic_candidate,automatic_candidate,True
+parity_1.jpg,Apple,Apple___Apple_scab,Apple___Apple_scab,0.9909440875053406,0.9909440875053406,8.847564458847046e-09,True,True,True,selected_crop,selected_crop,True
+parity_2.jpg,Auto Detect,Potato___Early_blight,Potato___Early_blight,0.6690598726272583,0.6690597534179688,1.9371509552001953e-07,True,True,True,automatic_candidate,automatic_candidate,True
+parity_2.jpg,Grape,Grape___Black_rot,Grape___Black_rot,0.9228742718696594,0.9228744506835938,1.7881393432617188e-07,True,True,True,selected_crop,selected_crop,True
+parity_3.jpg,Auto Detect,Strawberry___healthy,Strawberry___healthy,0.6468989849090576,0.6468988060951233,1.7881393432617188e-07,True,True,True,automatic_candidate,automatic_candidate,True
+parity_3.jpg,Strawberry,Strawberry___healthy,Strawberry___healthy,0.9677832722663879,0.9677832126617432,5.960464477539063e-08,True,True,True,selected_crop,selected_crop,True

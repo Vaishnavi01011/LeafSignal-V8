@@ -1,0 +1,9 @@
+{
+  "device": "CPU",
+  "system": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.12.10",
+  "cpu_ms": 1045.0133999984246,
+  "measurement": "one warmed prediction, preprocessing + six forward passes + TTA softmax averaging + crop fusion and ensemble; excludes decoding/upload/startup",
+  "pytorch": "2.15.0+cpu"
+}

@@ -1,0 +1,51 @@
+{
+  "architecture": "convnext_tiny_efficientnet_b0_ensemble",
+  "num_classes": 38,
+  "image_size": [
+    288,
+    288
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "resize_interpolation": "bilinear",
+  "color_mode": "RGB",
+  "checkpoint": "best_convnext_leafsignal_v5.pth",
+  "checkpoint_sha256": "8b35467a39482c5c3155e85da5e7096fbde250fb11843d4b8bdbdc118629e117",
+  "tta": "mean_of_original_and_horizontal_flip_softmax",
+  "auto_confidence_threshold": null,
+  "model_version": "V8",
+  "efficientnet_image_size": [
+    224,
+    224
+  ],
+  "crop_weight": 0.25,
+  "disease_weight": 0.25,
+  "crop_checkpoint": "best_v7_crop_efficientnet_b0.pth",
+  "crop_checkpoint_sha256": "369714f5f87205380134cdef88b1fec9cf9b6147ea9d2775a062b663f6e4fa57",
+  "disease_checkpoint": "best_v8_disease_efficientnet_b0.pth",
+  "disease_checkpoint_sha256": "7c622b6a8d5df0f03cae23ef160d3aecebd88c1eb1e9047136e088003fe38fe1",
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry_(including_sour)",
+    "Corn_(maize)",
+    "Grape",
+    "Orange",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ]
+}

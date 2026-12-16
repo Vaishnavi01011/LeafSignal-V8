@@ -1,0 +1,19 @@
+test_corrupted_image (test_input.InputTests.test_corrupted_image) ... ok
+test_empty_file (test_input.InputTests.test_empty_file) ... ok
+test_oversized_file (test_input.InputTests.test_oversized_file) ... ok
+test_valid_png (test_input.InputTests.test_valid_png) ... ok
+test_wrong_extension (test_input.InputTests.test_wrong_extension) ... ok
+test_api_auto (test_routes.Routes.test_api_auto) ... ok
+test_api_selected (test_routes.Routes.test_api_selected) ... ok
+test_home (test_routes.Routes.test_home) ... ok
+test_invalid (test_routes.Routes.test_invalid) ... ok
+test_invalid_crop (test_routes.Routes.test_invalid_crop) ... ok
+test_low_score_is_not_accepted (test_routes.Routes.test_low_score_is_not_accepted) ... ok
+test_missing_checkpoint (test_routes.Routes.test_missing_checkpoint) ... ok
+test_result (test_routes.Routes.test_result) ... ok
+test_single_class (test_routes.Routes.test_single_class) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.130s
+
+OK

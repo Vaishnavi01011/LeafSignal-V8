@@ -1,0 +1,148 @@
+{
+  "architecture": "efficientnet_b0",
+  "image_size": [
+    224,
+    224
+  ],
+  "tta": "mean original and horizontally flipped softmax",
+  "labels": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry_(including_sour)___Powdery_mildew",
+    "Cherry_(including_sour)___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry_(including_sour)",
+    "Corn_(maize)",
+    "Grape",
+    "Orange",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ],
+  "manifest_sha256": "66833331fb109fc543b5d7438177fb13423e4014dde1547a0d68914389055200",
+  "v5_checkpoint_sha256": "8b35467a39482c5c3155e85da5e7096fbde250fb11843d4b8bdbdc118629e117",
+  "v7_crop_checkpoint_sha256": "369714f5f87205380134cdef88b1fec9cf9b6147ea9d2775a062b663f6e4fa57",
+  "v7_fusion_alpha": 0.25,
+  "v8_checkpoint_sha256": "7c622b6a8d5df0f03cae23ef160d3aecebd88c1eb1e9047136e088003fe38fe1",
+  "train_count": 9823,
+  "validation_count": 655,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.3713014337653167,
+      "train_accuracy": 0.671892497200448,
+      "accuracy": 0.6152671575546265,
+      "macro_f1": 0.5966648459434509
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.768036464918877,
+      "train_accuracy": 0.7697241168685738,
+      "accuracy": 0.6702290177345276,
+      "macro_f1": 0.6499812602996826
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5299147638589656,
+      "train_accuracy": 0.8317214700193424,
+      "accuracy": 0.6671755909919739,
+      "macro_f1": 0.6576195955276489
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.40452026436773786,
+      "train_accuracy": 0.8751908785503411,
+      "accuracy": 0.6717557311058044,
+      "macro_f1": 0.6550537347793579
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3189942751416944,
+      "train_accuracy": 0.8990125216329024,
+      "accuracy": 0.6885496377944946,
+      "macro_f1": 0.683165431022644
+    }
+  ],
+  "candidates": [
+    {
+      "method": "V7 baseline",
+      "v8_weight": 0.0,
+      "accuracy": 0.7419847249984741,
+      "macro_f1": 0.7374060153961182
+    },
+    {
+      "method": "V7 + V8 (V8 weight 0.25)",
+      "v8_weight": 0.25,
+      "accuracy": 0.7450381517410278,
+      "macro_f1": 0.7372996211051941
+    },
+    {
+      "method": "V7 + V8 (V8 weight 0.50)",
+      "v8_weight": 0.5,
+      "accuracy": 0.7374045848846436,
+      "macro_f1": 0.7273110747337341
+    },
+    {
+      "method": "V7 + V8 (V8 weight 0.75)",
+      "v8_weight": 0.75,
+      "accuracy": 0.7099236845970154,
+      "macro_f1": 0.7032371759414673
+    },
+    {
+      "method": "V8 standalone",
+      "v8_weight": 1.0,
+      "accuracy": 0.6885496377944946,
+      "macro_f1": 0.683165431022644
+    }
+  ],
+  "selected": {
+    "method": "V7 + V8 (V8 weight 0.25)",
+    "v8_weight": 0.25,
+    "accuracy": 0.7450381517410278,
+    "macro_f1": 0.7372996211051941
+  },
+  "test_status": "Not evaluated. Independent field test required.",
+  "threshold_status": "Not calibrated; all validation predictions are forced top-1."
+}

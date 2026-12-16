@@ -1,0 +1,41 @@
+{
+  "scope": "Local CPU exporter self-check using mocked Colab download; NOT actual notebook/laptop parity",
+  "rows": [
+    {
+      "image": "parity_1.jpg",
+      "selected_crop": null,
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "image": "parity_1.jpg",
+      "selected_crop": "Apple",
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "image": "parity_2.jpg",
+      "selected_crop": null,
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "image": "parity_2.jpg",
+      "selected_crop": "Grape",
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "image": "parity_3.jpg",
+      "selected_crop": null,
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    },
+    {
+      "image": "parity_3.jpg",
+      "selected_crop": "Strawberry",
+      "all_38_match_3dp": true,
+      "max_abs_difference": 0.0
+    }
+  ]
+}

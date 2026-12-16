@@ -1,0 +1,7 @@
+{
+  "scope": "Repeated external diagnostic set; not independent",
+  "total": 20,
+  "auto_correct": 15,
+  "auto_accuracy": 0.75,
+  "known_crop_accuracy": 0.8
+}

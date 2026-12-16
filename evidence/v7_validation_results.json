@@ -1,0 +1,150 @@
+{
+  "architecture": "efficientnet_b0",
+  "crop_image_size": [
+    224,
+    224
+  ],
+  "crop_tta": "mean original and horizontal flip softmax",
+  "v5_checkpoint_sha256": "8b35467a39482c5c3155e85da5e7096fbde250fb11843d4b8bdbdc118629e117",
+  "crop_checkpoint_sha256": "369714f5f87205380134cdef88b1fec9cf9b6147ea9d2775a062b663f6e4fa57",
+  "manifest_sha256": "66833331fb109fc543b5d7438177fb13423e4014dde1547a0d68914389055200",
+  "labels": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry_(including_sour)___Powdery_mildew",
+    "Cherry_(including_sour)___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ],
+  "crops": [
+    "Apple",
+    "Blueberry",
+    "Cherry_(including_sour)",
+    "Corn_(maize)",
+    "Grape",
+    "Orange",
+    "Peach",
+    "Pepper,_bell",
+    "Potato",
+    "Raspberry",
+    "Soybean",
+    "Squash",
+    "Strawberry",
+    "Tomato"
+  ],
+  "train_count": 9823,
+  "validation_count": 655,
+  "crop_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.345388141248057,
+      "train_crop_accuracy": 0.6075537004988293,
+      "accuracy": 0.6274809241294861,
+      "macro_f1": 0.5443021655082703
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7877111071107296,
+      "train_crop_accuracy": 0.7631069937900845,
+      "accuracy": 0.7725191116333008,
+      "macro_f1": 0.7445670366287231
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.41326845096653475,
+      "train_crop_accuracy": 0.8683701516848213,
+      "accuracy": 0.8030534386634827,
+      "macro_f1": 0.7733262181282043
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.2744403392847111,
+      "train_crop_accuracy": 0.9115341545352743,
+      "accuracy": 0.8122137188911438,
+      "macro_f1": 0.7798060774803162
+    }
+  ],
+  "crop_metrics": {
+    "accuracy": 0.8122137188911438,
+    "macro_f1": 0.7798060774803162
+  },
+  "candidates": [
+    {
+      "alpha": 0.0,
+      "method": "V5 baseline",
+      "accuracy": 0.7297710180282593,
+      "macro_f1": 0.7302476763725281
+    },
+    {
+      "alpha": 0.25,
+      "method": "V7 crop fusion 0.25",
+      "accuracy": 0.7419847249984741,
+      "macro_f1": 0.7374060153961182
+    },
+    {
+      "alpha": 0.5,
+      "method": "V7 crop fusion 0.50",
+      "accuracy": 0.7404580116271973,
+      "macro_f1": 0.7355738282203674
+    },
+    {
+      "alpha": 0.75,
+      "method": "V7 crop fusion 0.75",
+      "accuracy": 0.7190839648246765,
+      "macro_f1": 0.708109974861145
+    },
+    {
+      "alpha": 1.0,
+      "method": "V7 crop fusion 1.00",
+      "accuracy": 0.6916030645370483,
+      "macro_f1": 0.6754106879234314
+    },
+    {
+      "alpha": 0.5,
+      "method": "V6 previously selected",
+      "accuracy": 0.7312977313995361,
+      "macro_f1": 0.7292292714118958
+    }
+  ],
+  "selected": {
+    "alpha": 0.25,
+    "method": "V7 crop fusion 0.25",
+    "accuracy": 0.7419847249984741,
+    "macro_f1": 0.7374060153961182
+  },
+  "selection_rule": "maximum validation disease accuracy, then macro-F1, then smaller alpha",
+  "test_status": "No test evaluation; previous PlantWild test reused; fresh independent test still needed.",
+  "acceptance_threshold": "Not fitted for V7; V5 threshold cannot be assumed to transfer."
+}

@@ -1,0 +1,1 @@
+Place your original best_convnext_leafsignal_v5.pth here. V7 and V8 checkpoints are included. Do not rename or replace the three verified checkpoints.

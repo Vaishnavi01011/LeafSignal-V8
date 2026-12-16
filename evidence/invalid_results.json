@@ -1,0 +1,5 @@
+{
+  "status": 400,
+  "message": "Unsupported file type. Choose a JPG, JPEG or PNG image.",
+  "pass": true
+}

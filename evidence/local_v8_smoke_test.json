@@ -1,0 +1,14 @@
+{
+  "scope": "Local Linux Flask test-client test on repeated external diagnostic set; not independent, not Windows evidence",
+  "count": 20,
+  "auto_correct": 15,
+  "auto_accuracy": 0.75,
+  "known_crop_correct": 16,
+  "known_crop_accuracy": 0.8,
+  "invalid_status": 400,
+  "invalid_message": "Unsupported file type. Choose a JPG, JPEG or PNG image.",
+  "checkpoint_hashes_verified": true,
+  "all_probability_vectors_sum_to_one": true,
+  "html_result_and_single_class_warning": "pass",
+  "auto_rejection_threshold": null
+}
