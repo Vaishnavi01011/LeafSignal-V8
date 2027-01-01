@@ -38,7 +38,6 @@ application code and testing evidence. The source repository
 does not contain the large model weights.
 
 ## How to Run the Application
-## How to Run the Application
 
 ### First-Time Setup (Windows)
 
